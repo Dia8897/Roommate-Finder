@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Roommate Finder - Admin Dashboard</title>
+  <link rel="stylesheet" href="layout.css" />
+  <style>
+
+/* Sections */
+section {
+  background-color: white;
+  border-radius: 10px;
+  padding: 20px;
+  margin-bottom: 30px;
+  box-shadow: 0 2px 10px var(--blue2);
+}
+
+section h2 {
+  margin-bottom: 15px;
+  border-bottom: 2px solid var(--blue2); /* Medium Blue */
+  color: var(--blue1); /* Darker Blue */
+  padding-bottom: 5px;
+}
+
+/* Tables */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 15px;
+}
+
+th, td {
+  padding: 12px;
+  border: 1px solid var(--blue4);
+  text-align: left;
+}
+
+th {
+  background-color: var(--blue1); /* Very Light Blue */
+  color: white; /* Darker Blue */
+}
+
+tr:nth-child(even) {
+  background-color: #f8f9f9;
+}
+
+/* Buttons */
+.ban-btn,
+.resolve-btn {
+  padding: 6px 12px;
+  border: none;
+  border-radius: 5px;
+  color: white;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.ban-btn {
+  background-color: #e41b05; /* Red for ban */
+}
+
+.ban-btn:hover {
+  background-color: #c0392b; /* Darker red */
+}
+
+.resolve-btn {
+  background-color: var(--green); /* Medium Blue */
+}
+
+.resolve-btn:hover {
+  background-color: var(--btn-hover-green); /* Darker Blue */
+}
+
+table {
+  width: 100%;
+  border-collapse: separate; /* important: NOT collapse */
+  border-spacing: 0;
+  margin-top: 15px;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.user-table,
+.reports-list {
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+/* Search */
+.search-bar {
+  text-align: right;
+  margin-bottom: 10px;
+}
+
+.search-bar input {
+  padding: 8px;
+  width: 300px;
+  border-radius: 5px;
+  border: 1px solid var(--blue4);
+}
+
+/* Stats */
+.stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.stat-card {
+  flex: 1;
+  min-width: 220px;
+  background-color:white;
+  border-radius: 10px;
+  padding: 20px;
+  text-align: center;
+  border: 1.5px solid var(--blue3);
+}
+
+.stat-card h3 {
+  font-size: 1.2rem;
+  color: var(--text_color); /* Darker Blue */
+  margin-bottom: 10px;
+}
+
+.stat-card p {
+  font-size: 1.8rem;
+  font-weight: bold;
+  color: var(--green); 
+}
+
+  </style>
+</head>
+<body>
+  <!-- Navigation Bar -->
+  <header class="navbar">
+    <div class="nav-left">
+      <a href="#dashboard">Dashboard</a>
+      <a href="#users">Users</a>
+      <a href="#reports">Reports</a>
+      <a href="#stats">Statistics</a>
+    </div>
+    <div class="nav-right">
+      <a href="#">Logout</a>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <div class="container" id="dashboard">
+    <h1 class="page-title">Admin Dashboard</h1>
+
+    <!-- User Management -->
+    <section id="users">
+      <h2>User Management</h2>
+      <div class="search-bar">
+        <input type="text" id="user-search" placeholder="Search users..." />
+      </div>
+      <table class="user-table">
+        <thead>
+          <tr>
+            <th>User ID</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Registered</th>
+            <th>Status</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="user-table-body">
+          <tr>
+            <td>1</td>
+            <td>John Doe</td>
+            <td>john@example.com</td>
+            <td>2025-01-15</td>
+            <td>Active</td>
+            <td><button class="ban-btn" onclick="banUser(1)">Ban</button></td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td>Jane Smith</td>
+            <td>jane@example.com</td>
+            <td>2025-02-20</td>
+            <td>Active</td>
+            <td><button class="ban-btn" onclick="banUser(2)">Ban</button></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- Reports -->
+    <section id="reports">
+      <h2>Reports & Complaints</h2>
+      <table class="reports-list">
+        <thead>
+          <tr>
+            <th>Report ID</th>
+            <th>User</th>
+            <th>Issue</th>
+            <th>Date</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="reports-table-body">
+          <tr>
+            <td>101</td>
+            <td>Jane Smith</td>
+            <td>Inappropriate language</td>
+            <td>2025-03-05</td>
+            <td><button class="resolve-btn" onclick="resolveReport(101)">Resolve</button></td>
+          </tr>
+          <tr>
+            <td>102</td>
+            <td>John Doe</td>
+            <td>Spam messaging</td>
+            <td>2025-03-06</td>
+            <td><button class="resolve-btn" onclick="resolveReport(102)">Resolve</button></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- Site Usage Statistics -->
+    <section id="stats">
+      <h2>Site Usage Statistics</h2>
+      <div class="stats">
+        <div class="stat-card">
+          <h3>Total Users</h3>
+          <p>1500</p>
+        </div>
+        <div class="stat-card">
+          <h3>Daily Active Users</h3>
+          <p>350</p>
+        </div>
+        <div class="stat-card">
+          <h3>Matches Made</h3>
+          <p>850</p>
+        </div>
+        <div class="stat-card">
+          <h3>Reports Filed</h3>
+          <p>45</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    <p>Roommate Finder &copy; 2025</p>
+  </footer>
+
+  <script>
+    function banUser(userId) {
+      if (confirm("Are you sure you want to ban user " + userId + "?")) {
+        alert("User " + userId + " has been banned.");
+      }
+    }
+
+    function resolveReport(reportId) {
+      if (confirm("Mark report " + reportId + " as resolved?")) {
+        alert("Report " + reportId + " has been resolved.");
+      }
+    }
+
+    const userSearch = document.getElementById('user-search');
+    userSearch.addEventListener('input', function () {
+      const searchValue = userSearch.value.toLowerCase();
+      const rows = document.querySelectorAll('#user-table-body tr');
+      rows.forEach(row => {
+        const name = row.children[1].textContent.toLowerCase();
+        const email = row.children[2].textContent.toLowerCase();
+        row.style.display = (name.includes(searchValue) || email.includes(searchValue)) ? '' : 'none';
+      });
+    });
+  </script>
+</body>
+</html>

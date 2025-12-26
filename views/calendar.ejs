@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Roommate Finder - Calendar</title>
+    <link rel="stylesheet" href="layout.css" />
+    <style>
+        :root {
+  --blue1: #234892;  /* Darker Blue */
+  --blue2: #577ba5;  /* Medium Blue */   /* Medium Blue */
+  --blue3: #a4c2d2;  /* Lighter Blue */
+  --blue4: #bfd7e7;  /* Very Light Blue */
+  --text_color:#3a4e77fb;
+  --background: #ffffff;  /* Soft light blue background */
+}
+
+/* Global styles */
+
+
+body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background: var(--background);
+  color: var(--text_color);
+  line-height: 1.6;
+  /* Remove conflicting layout styles */
+  display: unset; /* or revert to default behavior */
+  flex-direction: unset; 
+  min-height: unset;
+}
+.container {
+  max-width: 1200px;
+  margin: 30px auto;
+  padding: 20px;
+}
+
+
+/* Calendar View */
+.calendar-view {
+  background: #fff;
+  border-radius: 8px;
+  padding: 20px;
+  box-shadow: 0 2px 8px var(--blue2);
+  margin-top: 20px;
+}
+
+.calendar-view h2 {
+  margin-bottom: 15px;
+  color: var(--blue1);
+}
+
+
+.calendar-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  margin-top:20px;
+
+}
+
+.calendar-controls button {
+  padding: 10px 20px;
+  background: var(--color1);
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.calendar-controls button:hover {
+  background: var(--color1_hover);
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 20px;
+  margin-top: 20px;
+}
+
+.event-card {
+  border-left: 5px solid var(--blue1);
+  padding: 15px;
+  background: var(--grey_box);
+  border-radius: 4px;
+  transition: transform 0.3s ease;
+}
+
+.event-card:hover {
+  transform: translateY(-5px);
+}
+
+.event-card h3 {
+  margin-bottom: 8px;
+  font-size: 1.1rem;
+  color: var(--blue1);
+}
+
+.event-card p {
+  font-size: 0.95rem;
+  margin-bottom: 5px;
+}
+
+.event-card.shared {
+  border-left-color: var(--blue2);
+}
+
+.event-form {
+  background: #fff;
+  border-radius: 8px;
+  padding: 20px;
+  box-shadow: 0 2px 8px var(--blue2);
+  margin-top: 30px;
+  display: none;
+}
+
+.event-form h2 {
+  margin-bottom: 15px;
+  color: var(--blue1);
+}
+
+.event-form form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.event-form .form-group {
+  flex: 1;
+  min-width: 200px;
+}
+
+.event-form label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: bold;
+}
+
+.event-form input,
+.event-form select {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+}
+
+.event-form button{
+  padding: 10px 20px;
+  background-color: var(--blue1);
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.event-form button:hover{
+  background-color: var(--blue2);
+}
+
+.event-actions button {
+  padding: 10px 20px;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.edit-btn {
+  background-color: var(--blue1);
+  color: white;
+}
+.edit-btn:hover {
+  background-color: var(--blue2);
+}
+.delete-btn {
+  background-color: var(--red);
+  color: white;
+}
+.delete-btn:hover {
+  background-color: var(--red_hover);
+}
+.save-btn {
+  background-color: var(--blue1);
+  color: #fff;
+}
+.save-btn:hover {
+  background-color: var(--blue2);
+}
+.event-input {
+  display: none;
+  height: 28px;
+  margin-bottom: 2px;
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+}
+
+    /* ===== Filter Section ===== */
+    .filter-section {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      align-items: center;
+    }
+    .filter-section label {
+      font-weight: bold;
+    }
+    .filter-section select {
+      padding: 8px;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+    }
+
+    </style>
+  </head>
+  <body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+      <div class="nav-left">
+        <a href="/">Home</a>
+        <a href="/roommates">Roommates</a>
+        <a href="/bills">Bills</a>
+        <a href="todo.html">To-Do List</a>
+        <a href="profile.html">Profile</a>
+      </div>
+      <div class="nav-right">
+        <a href="/logout" class="btn">Logout</a>
+      </div>
+    </nav>
+    
+    <!-- Main Container -->
+    <div class="container">
+      <h1 class="page-title">Calendar & Events</h1>
+      
+      <!-- Calendar Controls -->
+      <div class="calendar-controls">
+        <!--<button onclick="syncCalendar()">Sync with Google Calendar</button>-->
+            
+        <!-- Filter Section -->
+        <div class="filter-section">
+          <!-- <label for="filter-person">Sort by Date:</label>
+          <select id="filter-person">
+            <option value="all">All</option>
+            <% roommates.forEach(roommate => { %>
+            <option value="<%= roommate.firstname %>" ><%= roommate.firstname %></option>
+            <% }) %>
+             <option value="John">John</option>
+            <option value="Alex">Alex</option>
+            <option value="Jamie">Jamie</option>
+            <option value="Taylor">Taylor</option>
+          </select> -->
+          <label for="sort-by-date">Sort by Date:</label>
+          <input type="checkbox" id="sort-by-date" name="sort-by-date">
+          <label for="filter-type">Filter by Type:</label>
+          <select id="filter-type" name="filter-type">
+            <option value="all">All</option>
+            <option value="personal">Personal</option>
+            <option value="shared">Shared</option>
+          </select>
+        </div>
+  
+        <button onclick="toggleEventForm()">Create New Event</button>
+      </div>
+      
+      <!-- Calendar View -->
+      <div class="calendar-view">
+        <% if(locals.events) { %>
+        <h2>Upcoming Events</h2>
+        <div class="calendar-grid">
+          <% events.forEach(event => { %>
+            
+            <form class="event-card <%= event.personal ? '' : 'shared' %>" data-type="<%= event.personal %>" data-date-and-time="<%= event.date + " " + event.time %>" method="post" action="/events/edit">
+              <input type="hidden" name="id" value="<%= event.events_id %>">
+              <h3 class="event-title-display"><%= event.title %></h3>
+              <input class="event-input" type="text" name="title" value="<%= event.title %>" style="display:none;">
+              <div class="event-details">
+                <p class="event-date-display"><strong>Date:</strong> <%= event.date %></p>
+                <input class="event-input" type="date" name="date" value="<%= event.date %>" style="display:none;">
+                <p class="event-time-display"><strong>Time:</strong> <%= event.time %></p>
+                <input class="event-input" type="time" name="time" data-time="<%= event.time %>" style="display:none;">
+                <p class="event-location-display"><strong>Location:</strong> <%= event.location %></p>
+                <input class="event-input" type="text" name="location" value="<%= event.location %>" style="display:none;">
+              </div>
+              <div class="event-actions">
+                <button type="button" class="edit-btn" onclick="toggleEditMode(this)">Edit</button>
+                <button type="submit" class="save-btn" style="display:none;">Save</button>
+                <button formmethod="post" formaction="/events/delete" type="submit" class="delete-btn">Delete</button>
+                </div>
+            </form>
+  
+            <!-- <div class="event-card <%=event.personal ? '' : 'shared'%>">
+              <h3><%=event.title%></h3>
+              <div class="event-details">
+                <p><strong>Date:</strong> <%=event.date%></p>
+                <p><strong>Time:</strong> <%=event.time%></p>
+                <p><strong>Location:</strong> <%=event.location%></p>
+              </div>
+              <div class="event-actions">
+                <form method="post" action="/to-do-list/edit"><button type="submit" class="edit-btn" value=">" name="toDo_id">Edit</button></form>
+                <form method="post" action="/to-do-list/delete"><button type="submit" class="delete-btn" value="" name="toDo_id">Delete</button></form>
+              </div> 
+            </div> -->
+          <% }) %>
+          <!-- Personal Event Card 
+          <div class="event-card">
+            <h3>Team Meeting</h3>
+            <p><strong>Date:</strong> 2025-09-15</p>
+            <p><strong>Time:</strong> 10:00 AM</p>
+            <p><strong>Location:</strong> Living Room</p>
+          </div>
+           Shared Event Card 
+          <div class="event-card shared">
+            <h3>House Dinner</h3>
+            <p><strong>Date:</strong> 2025-09-16</p>
+            <p><strong>Time:</strong> 7:00 PM</p>
+            <p><strong>Location:</strong> Kitchen</p>
+          </div> -->
+        </div>
+        <% } %>
+      </div>
+      
+      <!-- Add/Edit Event Form -->
+      <div class="event-form" id="event-form">
+        <h2>Create/Edit Event</h2>
+        <form method="post" action="/events"> <!-- onsubmit="addEvent(event)" -->
+          <div class="form-group">
+            <label for="event-title">Event Title</label>
+            <input type="text" id="event-title" placeholder="Event Title" name="title" required>
+          </div>
+          <div class="form-group">
+            <label for="event-date">Date</label>
+            <input type="date" id="event-date" name="date" required>
+          </div>
+          <div class="form-group">
+            <label for="event-time">Time</label>
+            <input type="time" id="event-time" name="time" required>
+          </div>
+          <div class="form-group">
+            <label for="event-location">Location</label>
+            <input type="text" id="event-location" placeholder="Event Location" name="location" required>
+          </div>
+          <div class="form-group">
+            <label for="event-type">Event Type</label>
+            <select id="event-type" name="personal">
+              <option value="personal">Personal</option>
+              <option value="shared">Shared</option>
+            </select>
+          </div>
+          <button type="submit">Save Event</button>
+        </form>
+      </div>
+    </div>
+
+    <footer>
+      <p>Roommate Finder &copy; 2025</p>
+    </footer>
+    
+    <script>
+      // function syncCalendar() {
+      //   alert('Syncing with Google Calendar...');
+      //   // Google Calendar API integration would be here
+      // }
+      function toggleEventForm() {
+        const form = document.getElementById('event-form');
+        const isHidden = (form.style.display === 'none' || form.style.display === '');
+        form.style.display = isHidden ? 'block' : 'none';
+        if (isHidden) {
+          form.scrollIntoView({ behavior: 'smooth' });
+        }
+      }
+      function toggleEditMode(button) {
+        const card = button.closest('.event-card');
+        const isEditing = button.textContent === 'Save';
+        if (!isEditing) {
+          // Switch to edit mode
+          button.style.display = 'none';
+          const saveBtn = card.querySelector('.save-btn');
+          saveBtn.style.display = 'inline-block';
+          card.querySelectorAll('.event-title-display, .event-date-display, .event-time-display, .event-location-display')
+              .forEach(el => el.style.display = 'none');
+          card.querySelectorAll('.event-input')
+              .forEach(el => el.style.display = 'block');
+        }
+      }
+  
+      document.addEventListener('DOMContentLoaded', () => {
+        document.querySelectorAll('input[type="time"][data-time]').forEach(input => {
+          const time12hr = input.dataset.time;
+          if (time12hr) {
+            const [time, modifier] = time12hr.split(' ');
+            let [hours, minutes] = time.split(':').map(Number);
+            if (modifier === 'PM' && hours < 12) hours += 12;
+            if (modifier === 'AM' && hours === 12) hours = 0;
+            input.value = `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}`;
+          }
+        });
+      });
+  
+  
+      function filterEvents() {
+        const dateSort = document.getElementById('sort-by-date').checked;
+        const typeFilter = document.getElementById('filter-type').value;
+        const events = Array.from(document.querySelectorAll('.event-card'));
+        const calendarGrid = document.querySelector('.calendar-grid');
+        if(dateSort){
+          events.sort((a, b) => {
+            let date1 = new Date(a.getAttribute("data-date-and-time"));
+            let date2 = new Date(b.getAttribute("data-date-and-time"));
+            return date1 - date2;
+          })
+        }
+        events.forEach(event => {
+          const type = event.getAttribute('data-type');
+          if ((typeFilter === 'all' || ((typeFilter === "personal") && type === "true") || ((typeFilter === "shared") && type === "false"))) {
+            event.style.display = 'block';
+          } else {
+            event.style.display = 'none';
+          }
+        });
+        events.forEach(event => calendarGrid.appendChild(event));
+      }
+      document.getElementById('sort-by-date').addEventListener('change', filterEvents);
+      document.getElementById('filter-type').addEventListener('change', filterEvents);
+  
+      // function addEvent(e) {
+      //   e.preventDefault();
+      //   alert('Event saved! (Demo only)');
+      //   document.getElementById('event-form').reset();
+      //   document.getElementById('event-form').style.display = 'none';
+      // }
+    </script>
+  </body>
+  </html>
+  

@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Roommate Finder - Profile Page</title>
+  <link rel="stylesheet" href="layout.css"/>
+  <style>
+    /* ===== Global Styles ===== */
+:root {
+
+    --border-light: #c9c4c4;
+  --footer-bg: #333;
+  --btn-hover-green:  #4cb94f; /* Dark Green on hover */
+  --green: #349637;
+  --btn-hover-grey: #a1a0a0;  /* Grey on hover */
+}
+
+
+.profile-card {
+  background: var(--grey_box);
+  border-radius: 8px;
+  box-shadow: 0 4px 12px var(--blue2);
+  padding: 30px;
+  text-align: center;
+  position: relative;
+}
+.profile-card h1 {
+  margin-bottom: 20px;
+  font-size: 2rem;
+  color: var(--blue1);
+}
+.profile-pic {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-bottom: 20px;
+  border: 3px solid var(--blue1);
+}
+.profile-info p {
+  margin: 10px 0;
+  font-size: 1rem;
+  text-align: left;
+}
+.profile-info p strong {
+  color: var(--blue1);
+
+}
+.btn-group {
+  margin-top: 20px;
+}
+.btn-group button {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background 0.3s ease;
+  margin: 0 10px;
+}
+.edit-btn {
+  background-color: var(--blue1);
+  color: white;
+}
+.edit-btn:hover {
+  background-color: var(--blue2);
+}
+.delete-btn {
+  background-color: var(--red);
+  color: white;
+}
+.delete-btn:hover {
+  background-color: var(--red_hover);
+}
+
+/* ===== Profile Edit Form ===== */
+.profile-edit {
+  display: none;
+  text-align: left;
+}
+.profile-edit form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+.profile-edit label {
+  font-weight: bold;
+  margin-bottom: 5px;
+  color: var(--blue1);
+}
+.profile-edit input[type="text"],
+.profile-edit input[type="number"],
+.profile-edit textarea,
+.profile-edit select {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid var(--border-light);
+  border-radius: 4px;
+  font-size: 1rem;
+  color: var(--text_color);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+
+
+.profile-edit textarea {
+  resize: vertical;
+  min-height: 60px;
+}
+.form-btn-group {
+  display: flex;
+  gap: 15px;
+  margin-top: 10px;
+}
+.form-btn-group button {
+  flex: 1;
+  padding: 12px;
+  border: none;
+  border-radius: 4px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+.save-btn {
+  background-color: var(--green);
+  color: white;
+}
+.save-btn:hover {
+  background-color: var(--btn-hover-green);
+}
+.cancel-btn {
+  background-color: #929090;
+  color: white;
+}
+.cancel-btn:hover {
+  background-color: var(--btn-hover-grey);
+}
+.change-pic {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.change-pic input[type="file"] {
+  font-size: 0.9rem;
+}
+
+  </style>
+</head>
+<body>
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <div class="nav-left">
+      <a href="/" class="nav-link">Home</a>
+      <% if (user.roommates_id) { %>
+      <a href="/roommates" class="nav-link">Roommates</a>
+      <a href="/bills" class="nav-link">Bills</a>
+      <a href="/to-do-list" class="nav-link">To-Do List</a>
+      <a href="/events" class="nav-link">Events</a>
+      <% } else { %>
+      <a href="/matches" class="nav-link">Matches</a>
+      <a href="/request" class="nav-link">Requests</a>
+      <% } %>
+    </div>
+    <div class="nav-right">
+      <a href="/logout" class="btn">Logout</a>
+    </div>
+
+  </nav>
+
+  <!-- Main Profile Section -->
+  <div class="container">
+    <div class="profile-card">
+      <h1>My Profile</h1>
+      <div id="profile-view">
+        <!-- <img src="https://i.pravatar.cc/120?img=1" alt="Profile Picture" class="profile-pic"> -->
+        <img src="<%= pfp %>" alt="Profile Picture" onerror="this.src='/images/default.png'" class="profile-pic">
+        <div class="profile-info">
+          <% let lifestyle = (user.smoker==null?"":user.smoker?"Smoker, ":"Non-smoker, ") + (user.pet_owner==null?"":user.pet_owner?"Has pets, ":"No pets, ") + (user.cleanliness==null?"":user.cleanliness=="H"?"High Cleanliness, ":user.cleanliness=="M"?"Medium Cleanliness, ":"Low Cleanliness, ") %>
+          <% if (lifestyle === "") { lifestyle = "Not specified" } else { lifestyle = lifestyle.slice(0, lifestyle.length - 2) } %>
+          <% let roommates = (user.roommates_gender == "M" ? "Male, " : user.roommates_gender == "F" ? "Female, " : user.roommates_gender == "O" ? "Other, " : "") + (user.roommates_pet_owner==null?"":user.roommates_pet_owner?"Has pets, ":"No pets, ") + (user.roommates_cleanliness==null?"":user.roommates_cleanliness=="H"?"High Cleanliness, ":user.roommates_cleanliness=="M"?"Medium Cleanliness, ":"Low Cleanliness, ") %>
+          <% if (roommates === "") { roommates = "Not specified" } else { roommates = roommates.slice(0, roommates.length - 2) } %>
+          <p><strong>Name:</strong> <%=user.firstname%> <%=user.lastname%></p>
+          <p><strong>Gender:</strong> <%=user.gender == "M" ? "Male" : user.gender == "F" ? "Female" : "Other"%></p>
+          <p><strong>Age:</strong> <%=user.age%></p>
+          <p><strong>Phone Number:</strong> <%=user.phone_number%></p>
+          <p><strong>University:</strong> <%=user.university%></p>
+          <p><strong>Major:</strong> <%=user.major%></p>
+          <p><strong>Location:</strong> <%=user.location%></p>
+          <p><strong>Rent Budget:</strong> $<%=user.rent%></p>
+          <p><strong>Lifestyle:</strong> <%=lifestyle%></p>
+          <p><strong>Roommate Preferences:</strong> <%=roommates%></p>
+          <p><strong>Hobbies:</strong> <%=user.hobbies == "" ? "Not specified" : user.hobbies%></p>
+          <p><strong>Personality Traits:</strong> <%=user.description == "" ? "Not specified" : user.description%></p>
+          <p><strong>Privacy:</strong> Public Profile</p>
+        </div>
+        <div class="btn-group">
+          <button class="edit-btn" id="edit-btn">Edit Profile</button>
+          <button class="delete-btn" id="delete-btn">Delete Account</button>
+        </div>
+      </div>
+      <div id="profile-edit" class="profile-edit">
+        <form method="post" action="/profile" enctype="multipart/form-data" id="profile-form" onsubmit="console.log('SUBMITTED')">
+          <div class="form-group">
+            <label for="firstname">First Name</label>
+            <input name="firstname" required type="text" id="firstname" value="<%=user.firstname%>">
+          </div>
+          <div class="form-group">
+            <label for="lastname">Last Name</label>
+            <input name="lastname" required type="text" id="lastname" value="<%=user.lastname%>">
+          </div>
+          <div class="form-group">
+            <label for="gender">Gender</label>
+            <select name="gender" id="onboarding-gender" required>
+              <option value="" selected disabled>Select an option</option>
+              <option value="male" <%=user.gender == "M" ?"selected":""%>>Male</option>
+              <option value="female" <%=user.gender == "F" ?"selected":""%>>Female</option>
+              <option value="other" <%=user.gender == "O" ?"selected":""%>>Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="age">Age</label>
+            <input name="age" required type="number" id="age" value="<%=user.age%>" min="1">
+          </div>
+          <div class="form-group">
+            <label for="phone">Phone Number</label>
+            <input name="phone_number" required type="number" id="phone" value="<%=user.phone_number%>" pattern="\d{10,15}">
+          </div>
+          <div class="form-group">
+            <label for="university">University</label>
+            <input name="university" required type="text" id="university" value="<%=user.university%>">
+          </div>
+          <div class="form-group">
+            <label for="major">Major</label>
+            <input name="major" required type="text" id="major" value="<%=user.major%>">
+          </div>
+          <div class="form-group">
+            <label for="onboarding-location">Location</label>
+            <input name="location" required type="text" id="onboarding-location" value="<%=user.location%>" list="location-suggestions">
+            <datalist id="location-suggestions"></datalist>
+          </div>
+          <div class="form-group">
+            <label for="budget">Rent Budget</label>
+            <input name="rent" required type="number" id="budget" value="<%=user.rent%>" min="1">
+          </div>
+          <div class="form-group">
+            <label for="preferences"><!--Preferences--></label>
+            <div class="form-group">
+              <label for="onboarding-smoking">Smoking</label>
+              <select name="smoker" id="onboarding-smoking" required>
+                <option value="" selected disabled>Select an option</option>
+                <option value="non-smoker" <%=!user.smoker?"selected":""%>>Non-Smoker</option>
+                <option value="smoker" <%=user.smoker?"selected":""%>>Smoker</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="onboarding-pets">Pets</label>
+              <select name="pet_owner" id="onboarding-pets" required>
+                <option value="" selected disabled>Select an option</option>
+                <option value="no" <%=!user.pet_owner?"selected":""%>>No Pets</option>
+                <option value="yes" <%=user.pet_owner?"selected":""%>>Has Pets</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="onboarding-cleanliness">Cleanliness</label>
+              <select name="cleanliness" id="onboarding-cleanliness" required>
+                <option value="" selected disabled>Select an option</option>
+                <option value="low" <%=user.cleanliness == "L"?"selected":""%>>Low</option>
+                <option value="medium" <%=user.cleanliness == "M"?"selected":""%>>Medium</option>
+                <option value="high" <%=user.cleanliness == "H"?"selected":""%>>High</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="preferences"><!--Roommate Preferences--></label>
+            <div class="form-group">
+              <label for="onboarding-roommates-gender">Roommate's Preferred Gender</label>
+              <select name="roommates_gender" id="onboarding-roommates-gender" required>
+                <option value="" selected disabled>Select an option</option>
+                <option value="male" <%=user.roommates_gender == "M" ?"selected":""%>>Male</option>
+                <option value="female" <%=user.roommates_gender == "F" ?"selected":""%>>Female</option>
+                <option value="other" <%=user.roommates_gender == "O" ?"selected":""%>>Other</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="onboarding-roommates-pets">Roommate Pet Ownership</label>
+              <select name="roommates_pet_owner" id="onboarding-roommates-pets" required>
+                <option value="" selected disabled>Select an option</option>
+                <option value="no" <%=!user.roommates_pet_owner?"selected":""%>>No Pets</option>
+                <option value="yes" <%=user.roommates_pet_owner?"selected":""%>>Has Pets</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="onboarding-roommates-cleanliness">Roommate Cleanliness</label>
+              <select name="roommates_cleanliness" id="onboarding-roommates-cleanliness" required>
+                <option value="" selected disabled>Select an option</option>
+                <option value="low" <%=user.roommates_cleanliness == "L"?"selected":""%>>Low</option>
+                <option value="medium" <%=user.roommates_cleanliness == "M"?"selected":""%>>Medium</option>
+                <option value="high" <%=user.roommates_cleanliness == "H"?"selected":""%>>High</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="hobbies">Hobbies</label>
+            <input name="hobbies" type="text" id="hobbies" value="<%=user.hobbies%>">
+          </div>
+          <div class="form-group">
+            <label for="personality">Personality Traits</label>
+            <input name="description" type="text" id="personality" value="<%=user.description%>">
+          </div>
+          <div class="form-group change-pic">
+            <label for="profile-pic">Change Profile Picture</label>
+            <input name="pfp" type="file" id="profile-pic" accept="image/*">
+          </div>
+          <div class="form-btn-group">
+            <button type="submit" class="save-btn">Save Changes</button>
+            <button type="button" class="cancel-btn" id="cancel-btn">Cancel</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p>Roommate Finder &copy; 2025</p>
+  </footer>
+
+  <script>
+    // Toggle between profile view and edit mode
+    const editBtn = document.getElementById('edit-btn');
+    const cancelBtn = document.getElementById('cancel-btn');
+    const profileView = document.getElementById('profile-view');
+    const profileEdit = document.getElementById('profile-edit');
+
+    editBtn.addEventListener('click', () => {
+      profileView.style.display = 'none';
+      profileEdit.style.display = 'block';
+    });
+
+    cancelBtn.addEventListener('click', () => {
+      profileEdit.style.display = 'none';
+      profileView.style.display = 'block';
+    });
+
+    // // (Optional) Handle form submission
+    // document.getElementById('profile-form').addEventListener('submit', function(e) {
+    //   e.preventDefault();
+    //   // Here you would typically send form data to your server.
+    //   alert('Profile updated successfully!');
+    //   profileEdit.style.display = 'none';
+    //   profileView.style.display = 'block';
+    // });
+
+    // (Optional) Handle account deletion confirmation
+    // document.getElementById('delete-btn').addEventListener('click', function() {
+    //   if (confirm('Are you sure you want to delete your account? This action cannot be undone.')) {
+    //     // Perform deletion actions here
+    //     alert('Your account has been deleted.');
+    //   }
+    // });
+    document.getElementById('delete-btn').addEventListener('click', function () {
+      if (confirm('Are you sure you want to delete your account? This action cannot be undone.')) {
+        fetch('/profile/delete', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({})
+        })
+        .then(response => {
+          if (response.ok) {
+            alert('Your account has been deleted.');
+            window.location.href = '/'; // redirect to homepage or goodbye page
+          } else {
+            alert('Failed to delete account.');
+          }
+        })
+        .catch(error => {
+          console.error('Error deleting account:', error);
+          alert('Something went wrong.');
+        });
+      }
+    });
+
+    let allCities = [];
+
+    async function loadCities() {
+      try {
+        const res = await fetch('/data/lebanon_cities.json');
+        allCities = await res.json();
+
+        // console.log('Cities loaded:', allCities);
+        // Now you can use this to populate a dropdown, autocomplete, etc.
+      } catch (err) {
+        console.error('Failed to load cities:', err);
+      }
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      loadCities();
+      const locationInput = document.getElementById("onboarding-location");
+      const datalist = document.getElementById("location-suggestions");
+  
+      let suggestions = [];
+  
+      // Function to create the city label (e.g. "City, Country")
+      const getCityLabel = (cityObject) => {
+        return `${cityObject.city}, ${cityObject.country}`;
+      };
+  
+      // Function to update the datalist with city suggestions
+      const updateDatalist = (cities) => {
+        datalist.innerHTML = ""; // Clear previous suggestions
+        cities.forEach(city => {
+          const option = document.createElement("option");
+          option.value = getCityLabel(city);
+          datalist.appendChild(option);
+        });
+      };
+  
+      // Debounced input handling for filtering the city list
+      const debounce = (callback, delay = 250) => {
+        let timeout;
+        return (...args) => {
+          clearTimeout(timeout);
+          timeout = setTimeout(() => callback(...args), delay);
+        };
+      };
+  
+      // Function to handle user input and filter the city list
+      const handleLocationInput = debounce(() => {
+        const query = locationInput.value.trim().toLowerCase();
+        if (query.length < 2) return; // Only start filtering when input length > 1
+  
+        const filteredCities = allCities.filter(city => 
+          `${city.city}, ${city.country}`.toLowerCase().includes(query)
+        );
+  
+        updateDatalist(filteredCities);
+      }, 300);
+  
+      // Event listener for input changes
+      locationInput.addEventListener("input", handleLocationInput);
+
+      const validateLocation = () => {
+        const locationInput = document.getElementById("onboarding-location");
+        const validCity = allCities.some(city => getCityLabel(city).toLowerCase() === locationInput.value.trim().toLowerCase());
+
+        if (!validCity) {
+          const errorMessage = document.createElement('span');
+          errorMessage.textContent = "Please select a valid city from the suggestions.";
+          errorMessage.style.color = "red";
+          errorMessage.id = "location-error";
+
+          const existingErrorMessage = document.getElementById("location-error");
+          if (!existingErrorMessage) {
+            locationInput.parentElement.appendChild(errorMessage);
+          }
+          locationInput.style.border = '2px solid red';
+          locationInput.focus();
+          return false;
+        } else {
+          const existingErrorMessage = document.getElementById("location-error");
+          if (existingErrorMessage) {
+            existingErrorMessage.remove();
+          }
+          locationInput.style.border = '';
+          return true;
+        }
+      };
+
+      document.getElementById("profile-form").addEventListener("submit", function (e) {
+        if(!validateLocation()){
+          console.log("Not validated");
+          e.preventDefault(); // stop submission if location is invalid
+        } else {
+          console.log("Validated");
+          this.submit();
+        }
+      });
+
+    });
+  </script>
+</body>
+</html>

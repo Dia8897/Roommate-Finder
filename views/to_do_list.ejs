@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Roommate Finder - To-Do List</title>
+  <link rel="stylesheet" href="/layout.css"/>
+  <style>
+ h1 {
+  color: var(--blue1);
+}
+
+
+
+/* ===== Task Form ===== */
+.task-form,
+.filter-section {
+  background-color: white;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px var(--blue1);
+  margin-bottom: 20px;
+
+}
+.task-form h2,
+.filter-section h2 {
+  margin-bottom: 15px;
+  color:var(--text_color);
+
+}
+.task-form form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  
+}
+.task-form .form-group {
+  flex: 1;
+  min-width: 200px;
+  
+}
+.task-form label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: bold;
+  color:var(--grey);
+
+}
+.task-form input[type="text"],
+.task-form input[type="date"],
+.task-form select {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid var(--blue4);
+  border-radius: 4px;
+  color: var(--grey2); 
+}
+.task-form button {
+  padding: 10px 20px;
+  background-color: var(--blue1);
+  color: white;
+  border: none;
+  border-radius: 4px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+.task-form button:hover {
+  background-color: var(--blue2);
+}
+
+/* ===== Filter Section ===== */
+.filter-section {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  align-items: center;
+}
+.filter-section label {
+  font-weight: bold;
+}
+.filter-section select {
+  padding: 8px;
+  border: 1px solid var(--blue4);
+  border-radius: 4px;
+  
+}
+
+
+/* ===== Tasks List ===== */
+.tasks-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 20px;
+  
+}
+.task-card {
+  background-color: var(--grey_box);
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px var(--blue2);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  color:var(--grey);
+
+}
+.task-card h3 {
+  margin-bottom: 10px;
+  
+}
+.task-details {
+  font-size: 0.9rem;
+  margin-bottom: 10px;
+  
+}
+.task-details p {
+  margin: 5px 0;
+  
+}
+.task-actions {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+.task-actions button {
+  flex: 1;
+  padding: 8px;
+  border: none;
+  border-radius: 4px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+.complete-btn {
+  background-color: var(--green);
+  color:white;
+}
+.complete-btn:hover {
+  background-color: var(--btn-hover-green);
+}
+.edit-btn {
+  background-color: var(--blue1);
+  color: white;
+}
+.edit-btn:hover {
+  background-color: var(--blue2);
+}
+.delete-btn {
+  background-color: var(--red);
+  color: white;
+}
+.delete-btn:hover {
+  background-color: var(--red_hover);
+}
+
+  </style>
+
+ 
+</head>
+<body>
+  <!-- Navigation Bar -->
+  <header class="navbar">
+    <div class="nav-left">
+      <a href="/">Home</a>
+      <a href="/roommates">Roommates</a>
+      <a href="/bills">Bills</a>
+      <a href="/events">Events</a>
+      <a href="/profile">Profile</a>
+    </div>
+    <div class="nav-right">
+      <a href="/logout" class="btn">Logout</a>
+    </div>
+  </header>
+  
+  <div class="container">
+    <h1>Roommate To-Do List</h1>
+    
+    <!-- Task Form -->
+    <div class="task-form">
+      <h2>Add New Task</h2>
+      <form id="task-form" method="post" action="/to-do-list">
+        <div class="form-group">
+          <label for="task-title">Task Title</label>
+          <input type="text" id="task-title" placeholder="e.g., Clean the kitchen" name="title" required <% if (locals.toDo) { %> value="<%=toDo.title%>" <% } %> >
+        </div>
+        <div class="form-group">
+          <label for="assigned-to">Assign To</label>
+          <select id="assigned-to" name="user_id" required>
+            <option value="" selected disabled>Select Roommate</option>
+            <% roommates.forEach(roommate => { %>
+            <option value="<%= roommate.id %>" <% if (locals.toDo && toDo.user_id === roommate.id) { %> selected <%} %> ><%= roommate.firstname %></option>
+            <!-- <option value="Alex">Alex</option>
+            <option value="Jamie">Jamie</option>
+            <option value="Taylor">Taylor</option> -->
+            <% }) %>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="due-date">Due Date</label>
+          <input type="date" id="due-date" name="due_date" required <% if (locals.toDo) { %> value="<%=toDo.formatted_date%>" <% } %>>
+        </div>
+        <div class="form-group">
+          <label for="task-type">Status</label>
+          <select id="task-type" name="completed">
+            <option value="Completed">Completed</option>
+            <option value="Not Completed" <% if (locals.toDo && !toDo.completed) { %> selected <%} %> >Not Completed</option>
+          </select>
+        </div>
+        <!-- <div class="form-group">
+          <label for="task-type">Task Type</label>
+          <select id="task-type" name="task-type">
+            <option value="">Select Type</option>
+            <option value="Chore">Chore</option>
+            <option value="Bill">Bill</option>
+            <option value="Other">Other</option>
+          </select>
+        </div> -->
+        <button id="save-btn" type="submit">Add Task</button>
+      </form>
+    </div>
+    
+    <!-- Filter Section -->
+    <div class="filter-section">
+      <label for="filter-person">Filter by Roommate:</label>
+      <select id="filter-person">
+        <option value="all">All</option>
+        <% roommates.forEach(roommate => { %>
+        <option value="<%= roommate.firstname %>" ><%= roommate.firstname %></option>
+        <% }) %>
+        <!-- <option value="John">John</option>
+        <option value="Alex">Alex</option>
+        <option value="Jamie">Jamie</option>
+        <option value="Taylor">Taylor</option> -->
+      </select>
+      <label for="filter-type">Filter by Status:</label>
+      <select id="filter-type">
+        <option value="all">All</option>
+        <option value="Completed">Completed</option>
+        <option value="Not Completed">Not Completed</option>
+      </select>
+    </div>
+    
+    <!-- Tasks List -->
+    <div class="tasks-list" id="tasks-list">
+      <!-- Example Task Card -->
+      <% toDos.forEach(toDo => { %>
+      <div class="task-card" data-person="<%=toDo.firstname%>" data-completed="<%= toDo.completed ? 'Completed' : 'Not Completed' %>"> <!-- (was inside)  data-type="<%=toDo["task-type"]%>"-->
+        <h3><%=toDo.title%></h3>
+        <div class="task-details">
+          <p><strong>Assigned to:</strong> <%=toDo.firstname%></p>
+          <p><strong>Due:</strong> <%=toDo.formatted_date%></p>
+          <p><strong>Completed:</strong><%= toDo.completed ? " ✅ " : " ❌ " %> </p> <!-- (was inside)  data-type="<%=toDo["task-type"]%>"-->
+        </div>
+        <div class="task-actions">
+          <form>
+          <% if (!toDo.completed) { %>
+          <button type="submit" formmethod="post" formaction="/to-do-list/complete" class="complete-btn" value="<%=toDo.todos_id%>" name="toDo_id">Complete</button>
+          <% } %>
+          <button type="button" onclick="editTask({title: '<%=toDo.title%>', formatted_date: '<%=toDo.formatted_date%>', completed: '<%=toDo.completed%>', id: '<%=toDo.id%>', todos_id: '<%=toDo.todos_id%>'})" class="edit-btn">Edit</button>
+          <button type="submit" formmethod="post" formaction="/to-do-list/delete" class="delete-btn" value="<%=toDo.todos_id%>" name="toDo_id">Delete</button>
+          </form>
+        </div>
+      </div>
+      <% }) %>
+      
+      <!-- Another Example Task Card
+      <div class="task-card" data-person="Alex" data-type="Bill">
+        <h3>Pay Electricity Bill</h3>
+        <div class="task-details">
+          <p><strong>Assigned to:</strong> Alex</p>
+          <p><strong>Due:</strong> 2025-09-10</p>
+          <p><strong>Type:</strong> Bill</p>
+        </div>
+        <div class="task-actions">
+          <button class="complete-btn">Complete</button>
+          <button class="edit-btn">Edit</button>
+          <button class="delete-btn">Delete</button>
+        </div>
+      </div>  -->
+    </div>
+  </div>
+
+  <footer>
+    <p>Roommate Finder &copy; 2025</p>
+  </footer>
+
+  
+  <script>
+    // Add Task functionality
+    // document.getElementById('task-form').addEventListener('submit', function(e) {
+    //   e.preventDefault();
+    //   const title = document.getElementById('task-title').value;
+    //   const assignedTo = document.getElementById('assigned-to').value;
+    //   const dueDate = document.getElementById('due-date').value;
+    //   const taskType = document.getElementById('task-type').value;
+    //   if(title && assignedTo && dueDate && taskType) {
+    //     const taskCard = document.createElement('div');
+    //     taskCard.className = 'task-card';
+    //     taskCard.setAttribute('data-person', assignedTo);
+    //     taskCard.setAttribute('data-type', taskType);
+    //     taskCard.innerHTML = `
+    //       <h3>${title}</h3>
+    //       <div class="task-details">
+    //         <p><strong>Assigned to:</strong> ${assignedTo}</p>
+    //         <p><strong>Due:</strong> ${dueDate}</p>
+    //         <p><strong>Type:</strong> ${taskType}</p>
+    //       </div>
+    //       <div class="task-actions">
+    //         <button class="complete-btn">Complete</button>
+    //         <button class="edit-btn">Edit</button>
+    //         <button class="delete-btn">Delete</button>
+    //       </div>
+    //     `;
+    //     document.getElementById('tasks-list').appendChild(taskCard);
+    //     e.target.reset();
+    //   }
+    // });
+    
+    // Filter Tasks functionality
+    function filterTasks() {
+      const personFilter = document.getElementById('filter-person').value;
+      const typeFilter = document.getElementById('filter-type').value;
+      const tasks = document.querySelectorAll('.task-card');
+      tasks.forEach(task => {
+        const person = task.getAttribute('data-person');
+        const type = task.getAttribute('data-completed');
+        if ((personFilter === 'all' || personFilter === person) &&
+            (typeFilter === 'all' || typeFilter === type)) {
+          task.style.display = 'block';
+        } else {
+          task.style.display = 'none';
+        }
+      });
+    }
+    document.getElementById('filter-person').addEventListener('change', filterTasks);
+    document.getElementById('filter-type').addEventListener('change', filterTasks);
+
+
+    function editTask(task) {
+      //console.log(task);
+      document.getElementById('task-title').value = task.title;
+      document.getElementById('due-date').value = task.formatted_date;
+      const selectStatus = document.getElementById('task-type');
+      Array.from(selectStatus.options).forEach(option => {
+        if((option.value === "Completed") == (task.completed)){
+          option.selected = true;
+        } else {
+          option.selected = false;
+        }
+      });
+      const selectRoommate = document.getElementById('assigned-to');
+      Array.from(selectRoommate.options).forEach(option => {
+        if(option.value == String(task.id)){
+          option.selected = true;
+        } else {
+          option.selected = false;
+        }
+      });
+      // Scroll form into view smoothly
+      document.getElementsByClassName('container')[0].scrollIntoView({ behavior: 'smooth' });
+      // Edit form
+      //console.log(document.getElementById('bill-form'))
+      document.getElementById('task-form').setAttribute("action", "/to-do-list/edit");
+      if (!document.querySelector('input[name="toDo_id"]')) {
+        document.getElementById('task-form').insertAdjacentHTML('afterbegin', `<input type='hidden' name='toDo_id' value='${task.todos_id}'>`);
+      } else {
+        document.querySelector('input[name="toDo_id"]').value = task.todos_id;
+      }
+      document.getElementById('save-btn').innerText = ("Save Task");
+    }
+
+  </script>
+</body>
+</html>

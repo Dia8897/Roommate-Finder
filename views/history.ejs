@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Roommate Finder - Match History</title>
+  <link rel="stylesheet" href="/layout.css"/>
+  <style>
+
+    .sort-wrapper {
+  display: flex;
+  justify-content: flex-end; /* Aligns the content to the right */
+  align-items: center;
+  width: 100%; /* Ensures it takes up the full width of the page */
+  max-width: 1200px; /* To maintain a limit on the width */
+  margin: 10px auto 30px;
+  padding: 0 20px;
+}
+
+.sort-bar {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+.sort-bar label {
+  font-weight: bold;
+  margin-right: 8px; /* Space between label and select */
+}
+
+.sort-bar select {
+  padding: 8px;
+  border: 1px solid var(--blue3);
+  border-radius: 4px;
+  background: #fff;
+  margin-left: 8px; /* Adds space between label and select */
+}
+
+    /* ===== Match History List ===== */
+   
+/* !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!HEREEEE TO ADJUST THE CARDS!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! */
+.match-history-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+  padding: 20px 20px 100px 20px; /* top right bottom left */
+}
+    .match-card {
+      background: var(--grey_box);
+      border-radius: 8px;
+      box-shadow: 0 2px 8px var(--blue2);
+      padding: 20px;
+      width: calc(33.333% - 20px);
+      min-width: 250px;
+      transition: transform 0.3s ease;
+    }
+    .match-card:hover {
+      transform: translateY(-5px);
+    }
+    .match-card img {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-bottom: 12px;
+    }
+    .match-card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 6px;
+      color: var(--blue1);
+    }
+    .match-card p {
+      font-size: 0.9rem;
+      margin-bottom: 8px;
+    }
+    .view-profile-btn {
+      display: inline-block;
+      padding: 8px 16px;
+      background: var(--blue1); /* Darker Blue */
+      color: #fff;
+      border: none;
+      border-radius: 4px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+    .view-profile-btn:hover {
+      background: var(--blue2); /* Medium Blue */
+    }
+
+    /* ===== Responsive ===== */
+    @media (max-width: 768px) {
+      .match-card {
+        width: calc(50% - 20px);
+      }
+    }
+    @media (max-width: 480px) {
+      .match-card {
+        width: 100%;
+      }
+    }
+
+    /* ===== Footer ===== */
+    footer {
+      background-color: var(--blue1); /* Darker Blue */
+      color: #fff;
+      text-align: center;
+      padding: 20px;
+      margin-top: 40px;
+      font-size: 0.9rem;
+    }
+    .comment-box {
+      resize: none; /* prevent resizing */
+      width: 100%;
+      margin: 10px 0;
+      padding: 8px;
+      border-radius: 4px;
+      border: 1px solid var(--blue3);
+    }
+  </style>
+</head>
+<body>
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <div class="nav-left">
+      <a href="/">Home</a>
+      <a href="/requests">Requests</a>
+      <a href="/profile">Profile</a>
+    </div>
+    <div class="nav-right">
+      <a href="/logout">Logout</a>
+    </div>
+  </nav>
+  
+  <!-- Page Header with Search and Sort -->
+  <div class="container">
+    <h1 class="page-title">Match History</h1>
+  </div>
+  
+  <!-- Sort Bar (stays on its own row, aligned right) -->
+  <div class="sort-wrapper">
+    <div class="sort-bar">
+      <label for="sort-options">Sort By:</label>
+      <select id="sort-options">
+        <option value="date">Match Date</option>
+        <option value="compatibility">Compatibility Score</option>
+      </select>
+    </div>
+  </div>
+    
+  <!-- Match History List -->
+  <div class="match-history-list">
+    <% if(locals.matches) { %>
+    <% for(let i = 0; i < matches.length; i++){ %>
+    <% if (matches[i].receiver_id == null) { %>
+    <!-- Match Card 1 -->
+    <div class="match-card">
+      <img src="<%= pfps[i] %>" alt="Profile Picture" onerror="this.src='/images/default.png'">
+      <h3><%=matches[i].firstname%> <%=matches[i].lastname%></h3>
+      <p>Matched on: <%=(new Date(matches[i].match_date).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' }))%></p>
+      <p>Compatibility: <%=parseInt(matches[i].compatibility)%>%</p>
+      <form method="post" action="/send-request" class="send-request-form">
+        <input type="hidden" name="receiver_id" value="<%=matches[i].other_user_id%>">
+        <textarea name="comment" placeholder="Write a message" rows="2"class="comment-box" style="display: none;"></textarea>
+        <button type="button" class="view-profile-btn show-comment-btn">Send Match Request</button>
+        <button type="submit" class="view-profile-btn submit-request-btn" style="display: none;">Submit Request</button>
+      </form>
+      
+      <form method="post" action="/user"><button type="submit" name="other_user_id" value="<%=matches[i].other_user_id%>" class="view-profile-btn">View Profile</button></form>
+    </div>
+    <% }}} %>
+    <!-- Match Card 2 
+    <div class="match-card">
+      <img src="https://i.pravatar.cc/100?img=2" alt="Profile Picture">
+      <h3>Jamie Lee</h3>
+      <p>Matched on: Aug 25, 2025</p>
+      <p>Compatibility: 87%</p>
+      <button class="view-profile-btn">View Profile</button>
+    </div>
+     Match Card 3 
+    <div class="match-card">
+      <img src="https://i.pravatar.cc/100?img=3" alt="Profile Picture">
+      <h3>Taylor Smith</h3>
+      <p>Matched on: Jul 18, 2025</p>
+      <p>Compatibility: 95%</p>
+      <button class="view-profile-btn">View Profile</button>
+    </div>
+     Match Card 4 
+    <div class="match-card">
+      <img src="https://i.pravatar.cc/100?img=4" alt="Profile Picture">
+      <h3>Jordan Davis</h3>
+      <p>Matched on: Jun 05, 2025</p>
+      <p>Compatibility: 90%</p>
+      <button class="view-profile-btn">View Profile</button>
+    </div>
+     Match Card 5 
+    <div class="match-card">
+      <img src="https://i.pravatar.cc/100?img=5" alt="Profile Picture">
+      <h3>Casey Miller</h3>
+      <p>Matched on: May 22, 2025</p>
+      <p>Compatibility: 85%</p>
+      <button class="view-profile-btn">View Profile</button>
+    </div>
+     Match Card 6 
+    <div class="match-card">
+      <img src="https://i.pravatar.cc/100?img=6" alt="Profile Picture">
+      <h3>Sydney Clark</h3>
+      <p>Matched on: Apr 12, 2025</p>
+      <p>Compatibility: 88%</p>
+      <button class="view-profile-btn">View Profile</button>
+    </div> -->
+  </div>
+
+  <footer>
+    <p>Roommate Finder &copy; 2025</p>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const forms = document.querySelectorAll('.send-request-form');
+    
+      forms.forEach(form => {
+        const showCommentBtn = form.querySelector('.show-comment-btn');
+        const commentBox = form.querySelector('.comment-box');
+        const submitBtn = form.querySelector('.submit-request-btn');
+    
+        showCommentBtn.addEventListener('click', function() {
+          commentBox.style.display = 'block';
+          submitBtn.style.display = 'inline-block';
+          showCommentBtn.style.display = 'none';
+        });
+      });
+    });
+    </script>
+    
+</body>
+</html>

@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Roommates Dashboard</title>
+  <link rel="stylesheet" href="layout.css" />
+  <style>
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background: var(--background);
+      color: var(--text_color);
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      background: var(--blue2);
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .dashboard-container {
+      max-width: 1100px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+
+    .roommates-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      margin-bottom: 40px;
+    }
+
+    .roommate-card {
+      background: var(--grey_box);
+      border-radius: 12px;
+      box-shadow: 0 4px 10px var(--blue2);
+      text-align: center;
+      padding: 20px;
+    }
+
+    .roommate-card img {
+      width: 100px;
+      height: 100px;
+      object-fit: cover;
+      border-radius: 50%;
+      margin-bottom: 15px;
+      border: 3px solid var(--blue1);
+    }
+
+    .roommate-name {
+      font-size: 1.2rem;
+      color: var(--text_color);
+      margin-bottom: 5px;
+    }
+
+    .roommate-description {
+      font-size: 0.9rem;
+      color: var(--grey);
+    }
+
+    .actions-section {
+      text-align: center;
+      margin-top: 40px;
+    }
+
+    .action-btn {
+      display: inline-block;
+      margin: 10px;
+      padding: 14px 28px;
+      background: var(--blue1);
+      color: white;
+      font-weight: bold;
+      text-decoration: none;
+      border-radius: 10px;
+      transition: background 0.3s ease;
+    }
+
+    .action-btn:hover {
+      background: var(--blue2);
+    }
+
+    .view-profile-btn {
+      display: inline-block;
+      padding: 8px 16px;
+      background: var(--blue1); /* Darker Blue */
+      color: #fff;
+      border: none;
+      border-radius: 4px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+    .view-profile-btn:hover {
+      background: var(--blue2); /* Medium Blue */
+    }
+
+  </style>
+</head>
+
+<body>
+
+<header class="navbar">
+        <div class="nav-left">
+          <a href="/">Home</a>
+          <a href="/roommates">Roommates</a>
+          <a href="/bills">Bills</a>
+          <a href="/to-do-list">To-Do List</a>
+          <a href="/events">Events</a>
+          <a href="/profile">Profile</a>
+        </div>
+        <div class="nav-right">
+          <a href="/logout" class="btn">Logout</a>
+        </div>
+</header>
+
+<section class="dashboard-container">
+  
+  <h2 class="page-title">Your Roommates</h2>
+  <div class="roommates-grid">
+    <% for (let i = 0; i < locals.roommates.length; i++){ %>
+    <% if (roommates[i].id != user.id) { %>
+    <div class="roommate-card">
+      <img src="<%= pfps[i] %>" onerror="this.src='/images/default.png'" alt="Roommate <%=i+1%>">
+      <div class="roommate-name"><%= roommates[i].firstname %></div>
+      <form method="post" action="/user"><button type="submit" name="other_user_id" value="<%=roommates[i].id%>" class="view-profile-btn">View Profile</button></form>
+      <div class="roommate-description"><%= roommates[i].hobbies%></div>
+      <div class="roommate-description"><%= roommates[i].description%></div>
+    </div>
+
+    <% }} %>
+
+    <!-- <div class="roommate-card">
+      <img src="./images/roommate2.jpg" alt="Roommate 2">
+      <div class="roommate-name">Jason T.</div>
+      <div class="roommate-description">Gym rat and super organized 🏋️</div>
+    </div>
+
+    <div class="roommate-card">
+      <img src="./images/roommate3.jpg" alt="Roommate 3">
+      <div class="roommate-name">Ava L.</div>
+      <div class="roommate-description">Plant lover and study buddy 🌱</div>
+    </div>
+
+    <div class="roommate-card">
+      <img src="./images/roommate4.jpg" alt="Roommate 4">
+      <div class="roommate-name">Chris P.</div>
+      <div class="roommate-description">Always up for an adventure 🎒</div>
+    </div> -->
+
+  </div>
+
+  <div class="actions-section">
+    <a href="/bills" class="action-btn">Manage Bills</a>
+    <a href="/to-do-list" class="action-btn">View To-Do List</a>
+    <a href="/events" class="action-btn">Upcoming Events</a>
+  </div>
+
+</section>
+
+<footer>
+  <p>Roommate Finder &copy; 2025</p>
+</footer>
+
+</body>
+</html>

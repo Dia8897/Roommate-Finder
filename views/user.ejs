@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Roommate Finder - Roommate Profile</title>
+  <link rel="stylesheet" href="layout.css"/>
+  <style>
+    /* ===== Global Styles ===== */
+
+body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background: var(--background);
+  line-height: 1.6;
+  /* Remove conflicting layout styles */
+  display: unset; /* or revert to default behavior */
+  flex-direction: unset; 
+  min-height: unset;
+}
+
+
+
+/* ===== Profile Container ===== */
+.profile-container {
+  max-width: 800px;
+  margin: 40px auto;
+  padding: 0 20px;
+}
+.profile-card {
+  background: var(--grey_box);
+  border-radius: 8px;
+  padding: 30px;
+  box-shadow: 0 4px 12px var(--blue2);
+  text-align: center;
+}
+.profile-pic {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid var(--blue1);
+  margin-bottom: 20px;
+}
+.profile-card h1 {
+  font-size: 2rem;
+  margin-bottom: 15px;
+  color: var(--blue1);
+}
+.profile-details p {
+  font-size: 1rem;
+  margin-bottom: 8px; 
+  text-align: left;
+  display: inline-block;
+  width: 100%;
+  max-width: 400px;
+  text-align: left;
+}
+.profile-details p strong {
+  color: var(--text_color);
+}
+
+.profile-details{
+    color:var(--grey);
+}
+
+/* Shared Interests Section */
+.shared-interests {
+  margin: 20px 0;
+  text-align: left;
+  display: inline-block;
+  width: 100%;
+  max-width: 400px;
+}
+.shared-interests h2 {
+  font-size: 1.2rem;
+  margin-bottom: 10px;
+  color: var(--text_color);
+  border-bottom: 2px solid var(--text_color);
+  display: inline-block;
+  padding-bottom: 5px;
+}
+.shared-interests ul {
+  list-style: disc inside;
+  margin-top: 10px;
+}
+.shared-interests li {
+  font-size: 0.95rem;
+  margin: 5px 0;
+  color: var(--grey);
+}
+
+/* ===== Action Buttons ===== */
+.action-buttons {
+  margin-top: 30px;
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.action-buttons button {
+  padding: 12px 24px;
+  border: none;
+  border-radius: 4px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.3s ease;
+  font-size: 1rem;
+}
+.profile-btn {
+  background-color: var(--green);
+  color: white;
+}
+.profile-btn:hover {
+  background-color: var(--btn-hover-green);
+}
+.report-btn {
+  background-color: var(--red);
+  color: white;
+}
+.report-btn:hover {
+  background-color: var(--red_hover);
+}
+
+/* ===== Footer ===== */
+footer {
+  background-color: var(--blue1);
+  color: var(--white);
+  text-align: center;
+  padding: 20px;
+  margin-top: 40px;
+  font-size: 0.9rem;
+}
+
+  </style>
+
+
+</head>
+<body>
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <div class="nav-left">
+      <a href="/" class="nav-link">Home</a>
+      <% if (current_user.roommates_id) { %>
+      <a href="/roommates" class="nav-link">Roommates</a>
+      <a href="/bills" class="nav-link">Bills</a>
+      <a href="/to-do-list" class="nav-link">To-Do List</a>
+      <a href="/events" class="nav-link">Events</a>
+      <% } else { %>
+      <a href="/matches" class="nav-link">Matches</a>
+      <a href="/request" class="nav-link">Requests</a>
+      <% } %>
+    </div>
+    <div class="nav-right">
+      <a href="/logout" class="btn">Logout</a>
+    </div>
+  </nav>
+
+  <!-- Profile Container -->
+  <div class="profile-container">
+    <div class="profile-card">
+      <img src="<%= `data:image/png;base64,${user.pfp.toString("base64")}` %>" alt="Profile Picture" onerror="this.src='/images/default.png'" class="profile-pic">      <h1><%=user.firstname%> <%=user.lastname%></h1>
+      <div class="profile-details">
+        <p><strong>Age:</strong> <%=user.age%></p>
+        <p><strong>Location:</strong> <%=user.location%></p>
+        <% let lifestyle = (user.smoker==null?"":user.smoker?"Smoker, ":"Non-smoker, ") + (user.pet_owner==null?"":user.pet_owner?"Has pets, ":"No pets, ") + (user.cleanliness==null?"":user.cleanliness=="H"?"High Cleanliness, ":user.cleanliness=="M"?"Medium Cleanliness, ":"Low Cleanliness, ") %>
+        <% if (lifestyle === "") { lifestyle = "Not specified" } else { lifestyle = lifestyle.slice(0, lifestyle.length - 2) %>
+        <p><strong>Lifestyle:</strong> <%=lifestyle%></p>
+        <% } %>
+      </div>
+      <div class="shared-interests">
+        <% if(user.hobbies && user.hobbies != "") { %>
+        <h2>Interests</h2>
+        <ul>
+          <% user.hobbies.split(", ").forEach(hobby => { %>
+          <li><%=hobby%></li>
+          <!-- <li>Hiking & Outdoor Adventures</li>
+          <li>Cooking & Culinary Arts</li>
+          <li>Indie Music</li>
+          <li>Traveling</li>
+          <li>Photography</li> -->
+          <% })} %>
+        </ul>
+      </div>
+      <div class="shared-interests">
+      <% if(user.description && user.description != "") { %>
+        <h2>Personality Traits</h2>
+        <ul>
+          <% user.description.split(", ").forEach(desc => { %>
+          <li><%=desc%></li>
+          <% })} %>
+        </ul>
+      </div>
+      <div class="action-buttons">
+        <!-- <form action="/send-request" method="post"><button class="profile-btn" value="<%=user.id%>">Send Match Request</button></form> -->
+        <button class="report-btn" onclick="reportBlock()">Report/Block</button>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p>Roommate Finder &copy; 2025</p>
+  </footer>
+
+
+  <script>
+    // function startChat() {
+    //   // Redirect to chat page or open chat modal
+    //   window.location.href = "chat.html";
+    // }
+    function reportBlock() {
+      if (confirm("Do you want to report or block this user?")) {
+        // Handle report/block functionality
+        alert("User reported/blocked.");
+      }
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Roommate Finder - Finance Management</title>
+    <link rel="stylesheet" href="layout.css" />
+    <style>
+
+/* ===== Finance Form ===== */
+.finance-form {
+  background: #fff;
+  padding: 20px;
+  margin-bottom: 20px;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px var(--blue2);
+}
+
+.finance-form h2 {
+  margin-bottom: 15px;
+  color: var(--blue1); 
+}
+
+.finance-form form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  color: var(--text_color); 
+}
+
+.finance-form .form-group {
+  flex: 1;
+  min-width: 200px;
+}
+
+.finance-form label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: bold;
+}
+
+.finance-form input,
+.finance-form select {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid var(--blue2);
+  border-radius: 4px;
+}
+
+.finance-form button {
+  padding: 10px 20px;
+  background: var(--blue1); 
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.finance-form button:hover {
+  background: var(--blue2); /* Medium blue */
+}
+
+/* ===== Reminder Notification ===== */
+.reminder {
+  background: #ffeb3be7; /* Yellow for reminder (kept for visual alert) */
+  padding: 10px;
+  border-radius: 6px;
+  margin-bottom: 20px;
+  font-weight: bold;
+  text-align: center;
+  color: #2e2e2e;
+}
+.important{
+  background: red;
+}
+
+/* ===== Bills List ===== */
+.bills-list {
+  background: #fff;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px var(--blue2);
+  margin-bottom: 20px;
+}
+
+.bills-list h2 {
+  margin-bottom: 15px;
+  color: var(--blue1);
+}
+
+.bill-card {
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 15px;
+  margin-bottom: 15px;
+  background: #f9f9f9;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: var(--grey);
+}
+
+.bill-details p {
+  margin-bottom: 5px;
+  font-size: 0.95rem;
+  text-align: left;
+}
+
+.bill-actions button {
+  padding: 8px 12px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: bold;
+  margin-left: 10px;
+  transition: background 0.3s ease;
+}
+
+.edit-btn {
+  background-color: var(--blue1); /* Darker blue */
+  color: #fff;
+}
+
+.edit-btn:hover {
+  background-color: var(--blue2); /* Medium blue */
+}
+
+.delete-btn {
+  background-color: var(--red);
+  color: white;
+}
+.delete-btn:hover {
+  background-color: var(--red_hover);
+}
+
+
+.paid-btn {
+  background-color: var(--blue1); /* Darker blue for paid bills */
+  color: #fff;
+}
+
+.paid-btn:hover {
+  background-color: var(--blue2); /* Medium blue */
+}
+
+.unpaid-btn {
+  background-color: var(--blue1); /* Darker blue for unpaid bills */
+  color: #fff;
+}
+
+.unpaid-btn:hover {
+  background-color: var(--blue2); /* Medium blue */
+}
+
+/* ===== Chart Section ===== */
+.chart-section {
+  background: #fff;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px var(--blue2);
+  margin-bottom: 20px;
+}
+
+.chart-section h2 {
+  margin-bottom: 15px;
+  color: var(--blue1);
+}
+
+.chart-section canvas {
+  width: 100%;
+  height: 400px; /* Fixed height */
+  max-height: 400px;
+}
+
+/* ===== Filter Section ===== */
+.filter-section {
+  background: #fff;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px var(--blue2);
+  margin-bottom: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  align-items: center;
+}
+.filter-section label {
+  font-weight: bold;
+}
+.filter-section select {
+  padding: 8px;
+  border: 1px solid var(--blue4);
+  border-radius: 4px;
+  
+}
+
+    </style>
+  </head>
+  <body>
+    <!-- Navigation Bar -->
+    <header class="navbar">
+      <div class="nav-left">
+        <a href="/">Home</a>
+        <a href="/roommates">Roommates</a>
+        <a href="to-do-list">To-Do List</a>
+        <a href="/events">Events</a>
+        <a href="/profile">Profile</a>
+      </div>
+      <div class="nav-right">
+        <a href="/logout" class="btn">Logout</a>
+      </div>
+    </header>
+  
+    <!-- Main Container -->
+    <div class="container">
+      <h1 class="page-title">Finance Management</h1>
+  
+      <!-- Finance Form -->
+      <div class="finance-form">
+        <h2>Add / Edit Bill</h2>
+        <form id="bill-form" action="/bills" method="post">
+          <div class="form-group">
+            <label for="bill-name">Bill Name</label>
+            <input type="text" id="bill-name" name="title" placeholder="e.g., Rent, Electricity" required>
+          </div>
+          <div class="form-group">
+            <label for="bill-amount">Amount ($)</label>
+            <input type="number" id="bill-amount" name="amount" placeholder="e.g., 1200" required>
+          </div>
+          <div class="form-group">
+            <label for="bill-date">Due Date</label>
+            <input type="date" id="bill-date" name="due_date" required>
+          </div>
+          <div class="form-group">
+            <label for="assigned-roommate">Assigned Roommate</label>
+            <select id="assigned-roommate" name="user_id" required>
+              <option value="" selected disabled>Select Roommate</option>
+              <% roommates.forEach(roommate => { %>
+              <option value="<%= roommate.id %>" <% if (locals.event && event.user_id === roommate.id) { %> selected <%} %> ><%= roommate.firstname %></option>
+              <!-- <option value="John">John</option>
+              <option value="Alex">Alex</option>
+              <option value="Jamie">Jamie</option>
+              <option value="Taylor">Taylor</option> -->
+              <% }) %>
+            </select>
+          </div>
+          <button type="submit">Save Bill</button>
+        </form>
+      </div>
+  
+      <!-- Payment Reminder Notification -->
+      <% bills.forEach(bill => { %>
+      <% const today = new Date() %>
+      <% const date = new Date(bill.due_date) %>
+      <% const duration = Math.ceil((date - today) / (1000 * 60 * 60 * 24)) %>
+      <% if(duration >= 2 && duration <= 5 && !bill.paid){ %>
+      <div class="reminder">
+        Payment Reminder: <%=bill.title%> bill is due in <%=duration%> days!
+      </div>
+      <% } else if(duration == 1 && !bill.paid){ %>
+        <div class="reminder">
+          Payment Reminder: <%=bill.title%> bill is due tomorrow!
+        </div>
+      <% } else if(duration == 0 && !bill.paid){ %>
+        <div class="reminder">
+          Payment Reminder: <%=bill.title%> bill is due today!
+        </div>
+      <% } else if (duration < 0 && !bill.paid){ %>
+      <div class="important reminder">
+        Payment Reminder: <%=bill.title%> bill is overdue!
+      </div>
+      <% }}) %>
+      <!-- Bills List -->
+      <div class="bills-list">
+        <h2>Bills & Expenses</h2>
+        <% if(locals.bills) { %>
+        <!-- Filter Section -->
+        <div class="filter-section">
+          <label for="sort-type">Sort:</label>
+          <select id="sort-type" name="sort-type">
+            <option value="" disabled selected>Select sorting method</option>
+            <option value="date">by Due Date</option>
+            <option value="amount">by Amount</option>
+          </select>
+          <label for="filter-person">Filter by Roommate:</label>
+          <select id="filter-person">
+            <option value="all">All</option>
+            <% roommates.forEach(roommate => { %>
+            <option value="<%= roommate.firstname %>" ><%= roommate.firstname %></option>
+            <% }) %>
+          </select>
+          <label for="filter-type">Filter by Status:</label>
+          <select id="filter-type" name="filter-type">
+            <option value="all">All</option>
+            <option value="paid">Paid</option>
+            <option value="unpaid">Unpaid</option>
+          </select>
+        </div>
+  
+  
+        <% bills.forEach(bill => { %>
+        <% const today = new Date() %>
+        <% const date = new Date(bill.due_date) %>
+        <% const duration = Math.floor((date - today) / (1000 * 60 * 60 * 24)) %>
+        <% if(duration >= -2 || !bill.paid) { %>
+        <!-- Example Bill Card -->
+        <div class="bill-card" data-type="<%=bill.paid%>" data-person="<%=bill.firstname%>" data-date="<%=bill.due_date%>" data-amount="<%=bill.amount%>">
+          <div class="bill-details">
+            <p><strong>Bill:</strong> <%=bill.title%></p>
+            <p><strong>Amount:</strong> $<%=bill.amount%></p>
+            <p><strong>Due Date:</strong> <%=bill.due_date%></p>
+            <p><strong>Assigned to:</strong> <%=bill.firstname%></p>
+          </div>
+          <div class="bill-actions">
+            <form>
+              <button type="button" onclick="editBill({title: '<%=bill.title%>', due_date: '<%=bill.due_date%>', amount: '<%=bill.amount%>', user_id: '<%=bill.id%>', bills_id: '<%=bill.bills_id%>'})" class="edit-btn">Edit</button>
+              <button type="submit" formmethod="post" formaction="/bills/paid" class=<%= bill.paid ?"paid-btn" : "unpaid-btn" %> value="<%=bill.bills_id%>" name="bills_id">Mark as <%= bill.paid? "Unpaid" : "Paid" %></button>
+              <button type="submit" formmethod="post" formaction="/bills/delete" class="delete-btn" value="<%=bill.bills_id%>" name="bills_id">Delete</button>
+            </form>
+          </div>
+        </div>
+        <% }})} %>
+        <!-- Another Example Bill Card
+        <div class="bill-card">
+          <div class="bill-details">
+            <p><strong>Bill:</strong> Electricity</p>
+            <p><strong>Amount:</strong> $150</p>
+            <p><strong>Due Date:</strong> 2025-09-10</p>
+            <p><strong>Assigned to:</strong> Alex</p>
+          </div>
+          <div class="bill-actions">
+            <button class="edit-btn">Edit</button>
+            <button class="unpaid-btn">Mark as Unpaid</button>
+          </div>
+        </div> -->
+      </div>
+  
+      <!-- Chart Section -->
+      <div class="chart-section">
+        <h2>Monthly Expenses</h2>
+        <canvas id="expensesChart"></canvas>
+      </div>
+    </div>
+
+    <footer>
+      <p>Roommate Finder &copy; 2025</p>
+    </footer>
+  
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+      const billData = [<% bills.forEach(bill => { %> 
+        {
+          amount: <%= bill.amount %>,
+          due_date: "<%= bill.due_date %>"
+        },
+      <% }) %>];
+      const monthlyTotal = Array(12).fill(0);
+      billData.forEach(bill => {
+        monthlyTotal[new Date(bill.due_date).getMonth()] += parseFloat(bill.amount);
+      });
+      // Initialize Chart.js with dummy data for monthly expenses
+      const ctx = document.getElementById('expensesChart').getContext('2d');
+      const expensesChart = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+          datasets: [{
+            label: 'Monthly Expenses ($)',
+            data: monthlyTotal,
+            backgroundColor: "rgba(59, 130, 246, 0.7)",  // Light blue
+            borderColor: "rgba(59, 130, 246, 1)",  // Blue
+            borderWidth: 1
+          }]
+        },
+        options: {
+          scales: {
+            y: {
+              beginAtZero: true
+            }
+          },
+          responsive: true,
+          maintainAspectRatio: false
+        }
+      });
+  
+      // // Simple Add Bill Functionality
+      // document.getElementById('bill-form').addEventListener('submit', function(e) {
+      //   e.preventDefault();
+      //   // For demo purposes, just alert the user
+      //   alert('Bill saved! (This would update the bills list in a real application.)');
+      //   e.target.reset();
+      // });
+  
+      function editBill(bill) {
+        //console.log(bill);
+        document.getElementById('bill-name').value = bill.title;
+        document.getElementById('bill-amount').value = bill.amount;
+        document.getElementById('bill-date').value = bill.due_date;
+        const select = document.getElementById('assigned-roommate');
+        Array.from(select.options).forEach(option => {
+          if(option.value == String(bill.user_id)){
+            option.selected = true;
+          } else {
+            option.selected = false;
+          }
+        });
+        // Scroll form into view smoothly
+        document.getElementsByClassName('page-title')[0].scrollIntoView({ behavior: 'smooth' });
+        // Edit form
+        //console.log(document.getElementById('bill-form'))
+        document.getElementById('bill-form').setAttribute("action", "/bills/edit");
+        const form = document.getElementById('bill-form');
+        if (!form.querySelector("input[name='bills_id']")) {
+          const hiddenInput = document.createElement("input");
+          hiddenInput.type = "hidden";
+          hiddenInput.name = "bills_id";
+          hiddenInput.value = bill.bills_id;
+          form.prepend(hiddenInput);
+        } else {
+          // Update the value in case it's a different bill
+          form.querySelector("input[name='bills_id']").value = bill.bills_id;
+        }
+      }
+  
+      function filterBills() {
+        const sortType = document.getElementById('sort-type').value;
+        const personFilter = document.getElementById('filter-person').value;
+        const typeFilter = document.getElementById('filter-type').value;
+        const bills = Array.from(document.querySelectorAll('.bill-card'));
+        const billsList = document.querySelector('.bills-list');
+        if(sortType === "date"){
+          bills.sort((a, b) => {
+            let date1 = new Date(a.getAttribute("data-date"));
+            let date2 = new Date(b.getAttribute("data-date"));
+            return date1 - date2;
+          })
+        } else if (sortType === "amount"){
+          bills.sort((a, b) => {
+            return a.getAttribute("data-amount") - b.getAttribute("data-amount");
+          })
+        }
+        bills.forEach(bill => {
+          const type = bill.getAttribute('data-type');
+          const person = bill.getAttribute('data-person');
+          if ((personFilter === 'all' || personFilter === person)
+            &&(typeFilter === 'all' || ((typeFilter === "paid") && type === "true") || ((typeFilter === "unpaid") && type === "false"))) {
+            bill.style.display = 'flex';
+          } else {
+            bill.style.display = 'none';
+          }
+        });
+        bills.forEach(bill => billsList.appendChild(bill));
+      }
+      document.getElementById('sort-type').addEventListener('change', filterBills);
+      document.getElementById('filter-type').addEventListener('change', filterBills);
+      document.getElementById('filter-person').addEventListener('change', filterBills);
+  
+  
+    </script>
+  </body>
+  </html>

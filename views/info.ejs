@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Roommate Finder</title>
+  <link rel="stylesheet" href="layout.css" />
+  <style>
+
+ 
+/* ===== Navigation Bar ===== */
+
+
+/* ===== Onboarding & Profile Setup Section ===== */
+#onboarding {
+    padding: 40px 20px;
+  }
+  
+  #onboarding-form {
+    max-width: 500px;
+    margin: 0 auto;
+    background: var(--grey_box);
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px var(--blue2);
+    animation: slideIn 1s ease-out;
+  }
+  
+  .form-step {
+    display: none;
+  }
+  
+  .form-step.active {
+    display: block;
+  }
+  
+  .form-step h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: var(--blue1);
+  }
+  
+  .next-btn, .prev-btn, .skip-btn, .submit-btn {
+    display: inline-block;
+    margin: 10px 5px 0;
+    padding: 10px 20px;
+    background: var(--blue1);
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+
+    cursor: pointer;
+    transition: background 0.3s ease;
+  }
+  
+  .next-btn:hover, .prev-btn:hover, .skip-btn:hover, .submit-btn:hover {
+    background: var(--blue2);
+  }
+  
+  /* ===== Buttons Section ===== */
+  .button-section {
+    padding: 40px 20px;
+    text-align: center;
+    border-radius: 10px;
+    background: var(--background);
+  }
+  .button-section h2 {
+    font-size: 2rem;
+    margin-bottom: 40px;
+    position: relative;
+    display: inline-block;
+    padding-bottom: 10px;
+  }
+  
+  .button-section h2::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: 0;
+    width: 50%;
+    height: 3px;
+    background: var(--blue);
+    border-radius: 2px;
+  }
+  
+  .button-section .btn {
+    display: inline-block;
+    padding: 12px 30px;
+    margin: 10px;
+    font-size: 1rem;
+    background: var(--blue1);
+    color: white;
+    border-radius: 6px;
+    text-transform: capitalize;
+    transition: background 0.3s ease, transform 0.3s ease;
+    cursor: pointer;
+  }
+  
+  .button-section .btn:hover {
+    background: var(--blue2);
+    transform: scale(1.05);
+  }
+  
+  /* Specific hover color for each button if you want different effects */
+  .button-section .btn:active {
+    background: var(--blue3);
+    transform: scale(1);
+  }
+
+  .form-group input,
+  .form-group select {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid var(--blue4);
+  border-radius: 4px;
+  color: var(--grey2); 
+}
+  
+  
+    
+    /* ===== Animations ===== */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+  <nav class="navbar">
+    <div class="nav-left">
+      <a href="/" class="nav-link">Home</a>
+    </div>
+    <div class="nav-right">
+      <a href="/logout" id="login-link" class="btn">Logout</a>
+      <!-- <a href="#" id="signup-link" class="btn">Sign Up</a> -->
+    </div>
+  </nav>
+  <!-- Onboarding Section -->
+  <section id="onboarding" class="page-section">
+    <form method="post" action="/setup" enctype="multipart/form-data" id="onboarding-form">
+      <!-- Step 1 -->
+      <div class="form-step active" data-step="1">
+        <h2>Basic Info</h2>
+        <div class="form-group">
+          <label for="onboarding-name">First Name</label>
+          <input name="firstname" required type="text" id="onboarding-name" placeholder="Enter your first name">
+        </div>
+        <div class="form-group">
+          <label for="onboarding-name">Last Name</label>
+          <input name="lastname" required type="text" id="onboarding-name" placeholder="Enter your last name">
+        </div>
+        <div class="form-group">
+          <label for="onboarding-age">Age</label>
+          <input name="age" required type="number" id="onboarding-age" placeholder="Enter your age">
+        </div>
+        <div class="form-group">
+          <label for="onboarding-gender">Gender</label>
+          <select name="gender" required id="onboarding-gender">
+            <option value="" selected disabled>Select Gender</option>
+            <option value="male">Male</option>
+            <option value="female">Female</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="onboarding-phone">Phone Number</label>
+          <input name="phone_number" required type="number" id="onboarding-phone" placeholder="Enter your phone number" pattern="\d{10,15}">
+        </div>
+        <div class="form-group">
+          <label for="onboarding-university">University</label>
+          <input name="university" required type="text" id="onboarding-university" placeholder="Enter the name of your university">
+        </div>
+        <div class="form-group">
+          <label for="onboarding-major">Major</label>
+          <input name="major" required type="text" id="onboarding-occupation" placeholder="Enter your major">
+        </div>
+        <button type="button" class="next-btn">Next</button>
+        <!-- <button type="button" class="skip-btn">Skip</button> -->
+      </div>
+
+      <!-- Step 2 -->
+      <div class="form-step" data-step="2">
+        <h2>Location & Rent Budget</h2>
+        <div class="form-group">
+          <label for="onboarding-location">Location</label>
+          <input name="location" required type="text" id="onboarding-location" placeholder="Enter your location" list="location-suggestions">
+          <datalist id="location-suggestions"></datalist>
+        </div>
+        <div class="form-group">
+          <label for="onboarding-budget">Rent Budget</label>
+          <input name="rent" required type="number" id="onboarding-budget" placeholder="Enter your rent budget">
+        </div>
+        <button type="button" class="prev-btn">Previous</button>
+        <button type="button" class="next-btn">Next</button>
+        <!-- <button type="button" class="skip-btn">Skip</button> -->
+      </div>
+
+      <!-- Step 3 -->
+      <div class="form-step" data-step="3">
+        <h2>Lifestyle</h2>
+        <div class="form-group">
+          <label for="onboarding-smoking">Smoking</label>
+          <select name="smoker" id="onboarding-smoking" required>
+            <option value="" selected disabled>Select an option</option>
+            <option value="non-smoker">Non-Smoker</option>
+            <option value="smoker">Smoker</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="onboarding-pets">Pets</label>
+          <select name="pet_owner" id="onboarding-pets" required>
+            <option value="" selected disabled>Select an option</option>
+            <option value="no">No Pets</option>
+            <option value="yes">Has Pets</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="onboarding-cleanliness">Cleanliness</label>
+          <select name="cleanliness" id="onboarding-cleanliness" required>
+            <option value="" selected disabled>Select an option</option>
+            <option value="low">Low</option>
+            <option value="medium">Medium</option>
+            <option value="high">High</option>
+          </select>
+        </div>
+        <button type="button" class="prev-btn">Previous</button>
+        <button type="button" class="next-btn">Next</button>
+      </div>
+
+      <!-- Step 4 -->
+      <div class="form-step" data-step="4">
+        <h2>Roommate Preferences</h2>
+        <div class="form-group">
+          <label for="onboarding-roommates-gender">Preferred Gender</label>
+          <select name="roommates_gender" required id="onboarding-rommates-gender">
+            <option value="" selected disabled>Select the preferred gender of your roommate</option>
+            <option value="male">Male</option>
+            <option value="female">Female</option>
+            <option value="other">Other</option>
+          </select>        
+        </div>
+        <div class="form-group">
+          <label for="onboarding-roommates-pets">Pet Preference</label>
+          <select name="rommates_pet_owner" id="onboarding-roommates-pets" required>
+            <option value="" selected disabled>Select your roommate's pet ownership</option>
+            <option value="no">No Pets</option>
+            <option value="yes">Has Pets</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="onboarding-roommates-cleanliness">Cleanliness</label>
+          <select name="roommates_cleanliness" id="onboarding-roommates-cleanliness" required>
+            <option value="" selected disabled>Select the preferred cleanliness level of your roommate</option>
+            <option value="low">Low</option>
+            <option value="medium">Medium</option>
+            <option value="high">High</option>
+          </select>
+        </div>
+        <button type="button" class="prev-btn">Previous</button>
+        <button type="button" class="next-btn">Next</button>
+        <!-- <button type="button" class="skip-btn">Skip</button> -->
+      </div>
+
+
+      <!-- Step 5 -->
+      <div class="form-step" data-step="5">
+        <h2>Interests</h2>
+        <div class="form-group">
+          <label for="onboarding-hobbies">Hobbies</label>
+          <input name="hobbies" type="text" id="onboarding-hobbies" placeholder="Enter your hobbies">
+        </div>
+        <div class="form-group">
+          <label for="onboarding-personality">Personality Traits</label>
+          <input name="description" type="text" id="onboarding-personality" placeholder="Describe your personality">
+        </div>
+        <button type="button" class="prev-btn">Previous</button>
+        <button type="button" class="next-btn">Next</button>
+        <button type="button" class="skip-btn">Skip</button>
+      </div>
+
+      <!-- Step 6 -->
+      <div class="form-step" data-step="6">
+        <h2>Upload Profile Picture</h2>
+        <div class="form-group">
+          <label for="onboarding-profile-pic">Profile Picture</label>
+          <input name="pfp" required type="file" id="onboarding-profile-pic" accept="image/*">
+        </div>
+        <button type="button" class="prev-btn">Previous</button>
+        <button type="submit" class="submit-btn">Finish</button>
+        <!-- <button type="button" class="skip-btn">Skip</button> -->
+      </div>
+    </form>
+  </section>
+
+  <footer>
+    <p>Roommate Finder &copy; 2025</p>
+  </footer>
+  
+  
+  <script src="/main.js"></script>
+  <script>
+      //  document.getElementById('onboarding-form').addEventListener('submit', function(e) {
+      //   e.preventDefault();
+      //   window.location.href = "matching.html";
+      // });
+  </script>
+  <script>
+    document.addEventListener("DOMContentLoaded", async () => {
+    const locationInput = document.getElementById("onboarding-location");
+    const datalist = document.getElementById("location-suggestions");
+
+    // Sample city data (you can fill this as per your actual data)
+    let allCities = [];
+
+    // Load cities at the beginning to ensure suggestions are available
+    try {
+      const res = await fetch('/data/lebanon_cities.json');
+      allCities = await res.json();
+      console.log('Cities loaded:', allCities);
+    } catch (err) {
+      console.error('Failed to load cities:', err);
+    }
+
+    // Function to create the city label (e.g. "City, Country")
+    const getCityLabel = (cityObject) => {
+      return `${cityObject.city}, ${cityObject.country}`;
+    };
+
+    // Function to update the datalist with city suggestions
+    const updateDatalist = (cities) => {
+      datalist.innerHTML = ""; // Clear previous suggestions
+      cities.forEach(city => {
+        const option = document.createElement("option");
+        option.value = getCityLabel(city);
+        datalist.appendChild(option);
+      });
+    };
+
+    // Update datalist with all cities initially
+    updateDatalist(allCities);
+
+    // Debounced input handling for filtering the city list
+    const debounce = (callback, delay = 250) => {
+      let timeout;
+      return (...args) => {
+        clearTimeout(timeout);
+        timeout = setTimeout(() => callback(...args), delay);
+      };
+    };
+
+    // Function to handle user input and filter the city list
+    const handleLocationInput = debounce(async () => {
+      const query = locationInput.value.trim().toLowerCase();
+      if (query.length < 2) return; // Only start filtering when input length > 1
+
+      // Filter cities based on the user input
+      const filteredCities = allCities.filter(city => 
+        `${city.city}, ${city.country}`.toLowerCase().includes(query)
+      );
+
+      updateDatalist(filteredCities);
+    }, 300);
+
+    // Event listener for input changes
+    locationInput.addEventListener("input", handleLocationInput);
+  });
+</script>
+
+  
+
+   
+</body>
+</html>

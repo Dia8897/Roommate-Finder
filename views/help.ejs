@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Roommate Finder - Help & FAQ</title>
+  <link rel="stylesheet" href="/public/layout.css"/>
+  <style>
+    :root {
+  --text-light: #fff;  /* Light text color */
+  --gray1: #ddd;  /* Light gray for borders */
+}
+
+
+/* Search Bar */
+.search-bar {
+  margin-bottom: 30px;
+  text-align: center;
+}
+.search-bar input[type="text"] {
+  width: 80%;
+  padding: 12px 20px;
+  border: 1px solid var(--gray1);
+  border-radius: 25px;
+  font-size: 1rem;
+}
+.search-bar button {
+  padding: 12px 20px;
+  margin-left: 10px;
+  background: var(--blue1);
+  color: var(--text-light);
+  font-size: 1rem;
+  font-weight: bold;
+  border: none;
+  border-radius: 25px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+.search-bar button:hover {
+  background: var(--blue2);
+}
+
+/* FAQ Categories */
+.faq-categories {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-bottom: 30px;
+  justify-content: center;
+}
+.faq-category {
+  background: var(--grey_box);
+  border: 1px solid var(--gray1);
+  border-radius: 8px;
+  padding: 20px;
+  width: 180px;
+  text-align: center;
+  box-shadow: 0 2px 4px var(--blue2);
+  transition: transform 0.3s ease;
+  cursor: pointer;
+}
+.faq-category:hover {
+  transform: translateY(-5px);
+}
+.faq-category h3 {
+  margin-bottom: 10px;
+  color: var(--blue2);
+}
+
+/* Contact Support Button */
+.contact-support {
+  text-align: center;
+  margin-top: 30px;
+}
+.contact-support button {
+  padding: 12px 30px;
+  background: var(--color1);
+  color: white;
+  border: none;
+  border-radius: 25px;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+.contact-support button:hover {
+  background: var(--color1_hover);
+}
+
+  </style>
+ 
+</head>
+<body>
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <div class="nav-left">
+      <a href="/index/index.html">Dashboard</a>
+      <a href="/matching/matching.html">Matches</a>
+      <a href="/to-do-list/to-do-list.html">To-Do List</a>
+      <a href="/profile/profile.html">Profile</a>
+      <a href="/history/history.html">History</a>
+      <a href="/Bills/finance.html">Finance</a>
+      <a href="/calendar/calendar.html">Calendar</a>
+      <a href="/Settings/Settings.html">Settings</a>
+      <a href="/help/help.html">Help</a>
+    </div>
+    <div class="nav-right">
+      <a href="#">Logout</a>
+    </div>
+  </nav>
+  
+  <!-- Main Container -->
+  <div class="container">
+    <h1 class="page-title">Help & FAQ</h1>
+    
+    <!-- Search Bar -->
+    <div class="search-bar">
+      <input type="text" placeholder="Search for answers...">
+      <button>Search</button>
+    </div>
+    
+    <!-- FAQ Categories -->
+    <div class="faq-categories">
+      <div class="faq-category">
+        <h3>Account</h3>
+        <p>Issues with login, signup, or profile.</p>
+      </div>
+      <div class="faq-category">
+        <h3>Matching</h3>
+        <p>How roommate matching works.</p>
+      </div>
+      <div class="faq-category">
+        <h3>Billing</h3>
+        <p>Questions about bills and payments.</p>
+      </div>
+      <div class="faq-category">
+        <h3>Privacy</h3>
+        <p>Data and security concerns.</p>
+      </div>
+      <div class="faq-category">
+        <h3>Events</h3>
+        <p>Managing shared schedules.</p>
+      </div>
+    </div>
+    
+    <!-- Contact Support Button -->
+    <div class="contact-support">
+      <button onclick="window.location.href='contact.html'">Contact Support</button>
+    </div>
+  </div>
+
+  <footer>
+    <p>Roommate Finder &copy; 2025</p>
+  </footer>
+  
+</body>
+</html>
